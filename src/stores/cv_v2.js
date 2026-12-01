@@ -2,7 +2,7 @@ import { defineStore } from 'pinia'
 import conf from '@/config/api.js'
 import cache from '@/utils/cache'
 import { formatSalary } from '@/utils/numbers.js'
-import { get } from 'lodash'
+import { get, cloneDeep } from 'lodash'
 
 export const useCvStore = defineStore('mycv', {
     state: () => ({
@@ -33,11 +33,11 @@ export const useCvStore = defineStore('mycv', {
             } else {
                 this.loading = true
 
-                fetch(`${conf.base_url}/api/v2/cv?lang=${language}`)
-                    .then(res => res.json())
-                    .then(res => this.cv = res?.data)
-                    .then(res => cache.set(`cv:${language}`, res))
-                    .finally(() => this.loading = false)
+                fetch(`${conf.base_url}/api/v1/profile?language=${language}`)
+                    .then((res) => res.json())
+                    .then((res) => this.cv = cloneDeep(res))
+                    .then((res) => cache.set(`cv:${language}`, res))
+                    .finally(() => (this.loading = false))
             }
         }
     }

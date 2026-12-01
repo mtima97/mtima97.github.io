@@ -1,6 +1,7 @@
 <script setup>
 import { useCvStore } from '@/stores/cv_v2.js'
 import { useLanguageStore } from '@/stores/language_v2.js'
+import { parseStringArray } from '@/utils/parseStringArray.js'
 
 const languageStore = useLanguageStore()
 const cvStore = useCvStore()
@@ -20,11 +21,11 @@ import { normalizeDateString } from '@/utils/numbers.js'
             </p>
 
             <p class="w3-small w3-text-grey w3-margin-bottom">
-                {{ normalizeDateString(e.start_dt) }} &mdash; {{ normalizeDateString(e.end_dt) }}
+                {{ normalizeDateString(e.start_date) }} &mdash; {{ normalizeDateString(e.end_date) }}
             </p>
 
             <ul class="w3-ul">
-                <li v-for="(a, j) in e?.achiev ?? []" :key="j">{{ a }}</li>
+                <li v-for="(a, j) in parseStringArray(e.achievement)" :key="j">{{ a }}</li>
             </ul>
         </div>
     </section>

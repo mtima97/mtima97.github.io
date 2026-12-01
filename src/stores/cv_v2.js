@@ -11,18 +11,20 @@ export const useCvStore = defineStore('mycv', {
     }),
     getters: {
         position(state) {
-            return get(state.cv, 'experience.0.position', '')
+            return get(state.cv, 'experiences.0.position', '')
         },
         email(state) {
-            return get(state.cv, 'profile.email')
+            return get(state.cv, 'resume.email')
         },
         phone(state) {
-            return get(state.cv, 'profile.phone')
+            return get(state.cv, 'resume.phone')
         },
         finance(state) {
+            const salary = get(state.cv, 'resume.salary')
+
             return {
-                salary: formatSalary(get(state.cv, 'profile.salary', 0)),
-                salary_sfx: get(state.cv, 'profile.salary_sfx'),
+                salary: salary == null ? '' : formatSalary(salary),
+                salary_sfx: get(state.cv, 'resume.salary_suffix'),
             }
         }
     },

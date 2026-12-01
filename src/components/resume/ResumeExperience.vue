@@ -2,6 +2,7 @@
 import { useLanguageStore } from '@/stores/language_v2.js'
 import { useCvStore } from '@/stores/cv_v2.js'
 import { computed } from 'vue'
+import { parseStringArray } from '@/utils/parseStringArray.js'
 
 const languageStore = useLanguageStore()
 const cvStore = useCvStore()
@@ -25,17 +26,17 @@ import { normalizeDateString } from '@/utils/numbers.js'
             {{ languageStore.isRu ? 'Опыт работы' : 'Experience' }}
         </h3>
 
-        <div class="w3-margin-bottom" v-for="(e, i) in cvStore.cv?.experience ?? []" :key="i">
+        <div class="w3-margin-bottom" v-for="(e, i) in cvStore.cv?.experiences ?? []" :key="i">
             <p class="w3-medium w3-margin-bottom">
                 <strong>{{ e.position }}</strong> &middot; <span>{{ e.company }}</span>
             </p>
 
             <p class="w3-small w3-text-grey w3-margin-bottom">
-                {{ normalizeDateString(e.start_dt) }} &mdash; {{ normalizeDateString(e.end_dt) ?? languageStore.isRu ? 'наст.время' : 'now' }} &middot; {{ e.location }}
+                {{ normalizeDateString(e.start_date) }} &mdash; {{ normalizeDateString(e.end_date) ?? (languageStore.isRu ? 'наст.время' : 'now') }} &middot; {{ e.location }}
             </p>
 
             <ul class="w3-ul">
-                <li v-for="(a, j) in e.achiev" :key="j">{{ a }}</li>
+                <li v-for="(a, j) in parseStringArray(e.achievement)" :key="j">{{ a }}</li>
             </ul>
         </div>
 

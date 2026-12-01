@@ -8,8 +8,8 @@ const languageStore = useLanguageStore()
 const cvStore = useCvStore()
 
 const skills = computed(() => {
-    return get(cvStore.cv, 'profile.key_skills', [])
-        .toSorted((a, b) => a.order - b.order)
+    return get(cvStore.cv, 'skills', [])
+        .toSorted((a, b) => a.sort_order - b.sort_order)
 })
 </script>
 

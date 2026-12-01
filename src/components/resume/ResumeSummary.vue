@@ -18,7 +18,7 @@ const title = computed(() => {
             {{ languageStore.isRu ? 'Обо мне' : 'About Me' }}
         </h3>
 
-        <p class="w3-small">{{ get(cvStore.cv, 'profile.summary') }}</p>
+        <p class="w3-small">{{ get(cvStore.cv, 'resume.summary') }}</p>
 
         <p class="w3-small w3-text-grey" :title="title">
             {{ cvStore.finance.salary }} {{ cvStore.finance.salary_sfx }}

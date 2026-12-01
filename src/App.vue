@@ -2,11 +2,12 @@
     <Loader v-if="cvStore.loading" />
 
 	<div v-else class="w3-content">
-        <Switcher />
+        <div class="top-controls">
+            <DownloadButton />
+            <Switcher />
+        </div>
 
         <Resume />
-
-        <DownloadButton />
     </div>
 </template>
 
@@ -20,3 +21,13 @@ import Resume from '@/components/resume/Resume.vue'
 import Loader from '@/components/ui/Loader.vue'
 import DownloadButton from '@/components/DownloadButton.vue'
 </script>
+
+<style scoped lang="scss">
+.top-controls {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin: 16px 0;
+}
+</style>

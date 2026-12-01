@@ -21,12 +21,12 @@ import { normalizeDateString } from '@/utils/numbers.js'
 </script>
 
 <template>
-    <section class="w3-container w3-margin-bottom">
-        <h3 class="w3-medium w3-border-bottom w3-padding-small">
-            {{ languageStore.isRu ? 'Опыт работы' : 'Experience' }}
-        </h3>
+    <section class="w3-container w3-margin-bottom resume-section">
+        <div class="w3-margin-bottom resume-entry" v-for="(e, i) in cvStore.cv?.experiences ?? []" :key="i">
+            <h3 v-if="i === 0" class="w3-medium w3-border-bottom w3-padding-small resume-section-title">
+                {{ languageStore.isRu ? 'Опыт работы' : 'Experience' }}
+            </h3>
 
-        <div class="w3-margin-bottom" v-for="(e, i) in cvStore.cv?.experiences ?? []" :key="i">
             <p class="w3-medium w3-margin-bottom">
                 <strong>{{ e.position }}</strong> &middot; <span>{{ e.company }}</span>
             </p>
@@ -39,6 +39,10 @@ import { normalizeDateString } from '@/utils/numbers.js'
                 <li v-for="(a, j) in parseStringArray(e.achievement)" :key="j">{{ a }}</li>
             </ul>
         </div>
+
+        <h3 v-if="!cvStore.cv?.experiences?.length" class="w3-medium w3-border-bottom w3-padding-small resume-section-title">
+            {{ languageStore.isRu ? 'Опыт работы' : 'Experience' }}
+        </h3>
 
         <div class="w3-padding-small w3-text-grey w3-small">
             {{ fallbackTxt1 }} <a href="https://www.linkedin.com/in/tmyngbay-230397/" target="_blank">{{ fallbackTxt2 }}</a>

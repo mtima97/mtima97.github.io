@@ -23,17 +23,35 @@ const contacts = computed(() => {
 </script>
 
 <template>
-    <section class="w3-container w3-margin-bottom">
-        <h3 class="w3-medium w3-border-bottom w3-padding-small">
-            {{ languageStore.isRu ? 'Контакты' : 'Contacts' }}
-        </h3>
+    <section class="w3-container w3-margin-bottom resume-section">
+        <div class="resume-section-start">
+            <h3 class="w3-medium w3-border-bottom w3-padding-small resume-section-title">
+                {{ languageStore.isRu ? 'Контакты' : 'Contacts' }}
+            </h3>
 
-        <ul class="w3-ul">
-            <li v-for="(c, i) in contacts" :key="i">
-                <strong>{{ c.label }}:</strong> <a :href="c.link" target="_blank">{{ c.text }}</a>
-            </li>
-        </ul>
+            <ul class="contacts w3-small">
+                <li v-for="(c, i) in contacts" :key="i" class="contact-item">
+                    <span class="contact-label">{{ c.label }}:</span>
+                    <a :href="c.link">{{ c.text }}</a>
+                </li>
+            </ul>
+        </div>
     </section>
 </template>
 
-<style scoped lang="scss"></style>
+<style scoped lang="scss">
+.contacts {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.contact-item {
+    margin-bottom: 6px;
+}
+
+.contact-label {
+    color: #666;
+    margin-right: 4px;
+}
+</style>

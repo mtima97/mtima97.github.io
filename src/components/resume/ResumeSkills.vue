@@ -14,31 +14,34 @@ const skills = computed(() => {
 </script>
 
 <template>
-    <section class="w3-container w3-margin-bottom">
-        <h3 class="w3-medium w3-border-bottom w3-padding-small">
-            {{ languageStore.isRu ? 'Навыки' : 'Skills' }}
-        </h3>
+    <section class="w3-container w3-margin-bottom resume-section">
+        <div class="resume-section-start">
+            <h3 class="w3-medium w3-border-bottom w3-padding-small resume-section-title">
+                {{ languageStore.isRu ? 'Навыки' : 'Skills' }}
+            </h3>
 
-        <div class="w3-container container">
-            <span v-for="(s, i) in skills" :key="i" class="w3-small w3-padding w3-border w3-round">
-                {{ s.name }}
-            </span>
+            <div class="w3-container container">
+                <span v-for="(s, i) in skills" :key="i" class="w3-small skill-tag">
+                    {{ s.name }}
+                </span>
+            </div>
         </div>
     </section>
 </template>
 
 <style scoped lang="scss">
-@use "sass:map";
-@use "@/assets/base";
-
 .container {
     display: flex;
-    gap: 8px;
+    gap: 6px;
     flex-wrap: wrap;
     padding-left: 0;
+    padding-right: 0;
+}
 
-    @media screen and (max-width: map.get(base.$breakpoints, mobile)) {
-        flex-direction: column;
-    }
+.skill-tag {
+    padding: 4px 8px;
+    border: 1px solid #ddd;
+    border-radius: 3px;
+    background-color: #f7f7f7;
 }
 </style>

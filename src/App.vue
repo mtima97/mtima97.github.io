@@ -30,4 +30,10 @@ import DownloadButton from '@/components/DownloadButton.vue'
     gap: 8px;
     margin: 16px 0;
 }
+
+@media screen and (max-width: 600px) {
+    .top-controls {
+        justify-content: flex-end;
+    }
+}
 </style>

@@ -10,12 +10,12 @@ import { normalizeDateString } from '@/utils/numbers.js'
 </script>
 
 <template>
-    <section class="w3-container w3-margin-bottom">
-        <h3 class="w3-medium w3-border-bottom w3-padding-small">
-            {{ languageStore.isRu ? 'Образование' : 'Education' }}
-        </h3>
+    <section class="w3-container w3-margin-bottom resume-section">
+        <div class="w3-margin-bottom resume-entry" v-for="(e, i) in cvStore.cv?.education ?? []" :key="i">
+            <h3 v-if="i === 0" class="w3-medium w3-border-bottom w3-padding-small resume-section-title">
+                {{ languageStore.isRu ? 'Образование' : 'Education' }}
+            </h3>
 
-        <div class="w3-margin-bottom" v-for="(e, i) in cvStore.cv?.education ?? []" :key="i">
             <p class="w3-medium w3-margin-bottom">
                 <strong>{{ e.university }}</strong>
             </p>
@@ -28,6 +28,10 @@ import { normalizeDateString } from '@/utils/numbers.js'
                 <li v-for="(a, j) in parseStringArray(e.achievement)" :key="j">{{ a }}</li>
             </ul>
         </div>
+
+        <h3 v-if="!cvStore.cv?.education?.length" class="w3-medium w3-border-bottom w3-padding-small resume-section-title">
+            {{ languageStore.isRu ? 'Образование' : 'Education' }}
+        </h3>
     </section>
 </template>
 

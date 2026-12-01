@@ -13,12 +13,14 @@ const title = computed(() => {
 </script>
 
 <template>
-    <section class="w3-container w3-margin-bottom">
-        <h3 class="w3-medium w3-border-bottom w3-padding-small">
-            {{ languageStore.isRu ? 'Обо мне' : 'About Me' }}
-        </h3>
+    <section class="w3-container w3-margin-bottom resume-section">
+        <div class="resume-section-start">
+            <h3 class="w3-medium w3-border-bottom w3-padding-small resume-section-title">
+                {{ languageStore.isRu ? 'Обо мне' : 'About Me' }}
+            </h3>
 
-        <p class="w3-small">{{ get(cvStore.cv, 'resume.summary') }}</p>
+            <p class="w3-small">{{ get(cvStore.cv, 'resume.summary') }}</p>
+        </div>
 
         <p class="w3-small w3-text-grey" :title="title">
             {{ cvStore.finance.salary }} {{ cvStore.finance.salary_sfx }}

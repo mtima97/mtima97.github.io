@@ -1,6 +1,7 @@
 <script setup>
 import { useLanguageStore } from '@/stores/language_v2.js'
 import { useCvStore } from '@/stores/cv_v2.js'
+import ResumeSectionHeading from '@/components/resume/ResumeSectionHeading.vue'
 import { computed } from 'vue'
 import { get } from 'lodash'
 
@@ -14,14 +15,12 @@ const skills = computed(() => {
 </script>
 
 <template>
-    <section class="w3-container w3-margin-bottom resume-section">
-        <div class="resume-section-start">
-            <h3 class="w3-medium w3-border-bottom w3-padding-small resume-section-title">
-                {{ languageStore.isRu ? 'Навыки' : 'Skills' }}
-            </h3>
+    <section class="w3-container resume__section">
+        <div class="resume__section-lead">
+            <ResumeSectionHeading :title="languageStore.isRu ? 'Навыки' : 'Skills'" />
 
-            <div class="w3-container container">
-                <span v-for="(s, i) in skills" :key="i" class="w3-small skill-tag">
+            <div class="resume__skills-list">
+                <span v-for="(s, i) in skills" :key="i" class="resume__skill-tag">
                     {{ s.name }}
                 </span>
             </div>
@@ -30,18 +29,17 @@ const skills = computed(() => {
 </template>
 
 <style scoped lang="scss">
-.container {
+.resume__skills-list {
     display: flex;
     gap: 6px;
     flex-wrap: wrap;
-    padding-left: 0;
-    padding-right: 0;
 }
 
-.skill-tag {
+.resume__skill-tag {
     padding: 4px 8px;
-    border: 1px solid #ddd;
+    border: 1px solid var(--resume-border);
     border-radius: 3px;
-    background-color: #f7f7f7;
+    background-color: var(--resume-surface);
+    font-size: 12px;
 }
 </style>

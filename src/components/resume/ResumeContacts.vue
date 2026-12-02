@@ -1,6 +1,7 @@
 <script setup>
 import { useLanguageStore } from '@/stores/language_v2.js'
 import { useCvStore } from '@/stores/cv_v2.js'
+import ResumeSectionHeading from '@/components/resume/ResumeSectionHeading.vue'
 import { computed } from 'vue'
 
 const languageStore = useLanguageStore()
@@ -23,15 +24,13 @@ const contacts = computed(() => {
 </script>
 
 <template>
-    <section class="w3-container w3-margin-bottom resume-section">
-        <div class="resume-section-start">
-            <h3 class="w3-medium w3-border-bottom w3-padding-small resume-section-title">
-                {{ languageStore.isRu ? 'Контакты' : 'Contacts' }}
-            </h3>
+    <section class="w3-container resume__section">
+        <div class="resume__section-lead">
+            <ResumeSectionHeading :title="languageStore.isRu ? 'Контакты' : 'Contacts'" />
 
-            <ul class="contacts w3-small">
-                <li v-for="(c, i) in contacts" :key="i" class="contact-item">
-                    <span class="contact-label">{{ c.label }}:</span>
+            <ul class="resume__contacts w3-small">
+                <li v-for="(c, i) in contacts" :key="i" class="resume__contact">
+                    <span class="resume__contact-label">{{ c.label }}:</span>
                     <a :href="c.link">{{ c.text }}</a>
                 </li>
             </ul>
@@ -40,18 +39,18 @@ const contacts = computed(() => {
 </template>
 
 <style scoped lang="scss">
-.contacts {
+.resume__contacts {
     list-style: none;
     padding: 0;
     margin: 0;
 }
 
-.contact-item {
+.resume__contact {
     margin-bottom: 6px;
 }
 
-.contact-label {
-    color: #666;
+.resume__contact-label {
+    color: var(--resume-muted);
     margin-right: 4px;
 }
 </style>

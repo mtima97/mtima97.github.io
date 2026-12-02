@@ -2,7 +2,7 @@
     <Loader v-if="cvStore.loading" />
 
 	<div v-else class="w3-content">
-        <div class="top-controls">
+        <div class="toolbar">
             <DownloadButton />
             <Switcher />
         </div>
@@ -26,7 +26,7 @@ import DownloadButton from '@/components/DownloadButton.vue'
 @use "sass:map";
 @use "@/assets/base";
 
-.top-controls {
+.toolbar {
     display: flex;
     justify-content: space-between;
     align-items: center;

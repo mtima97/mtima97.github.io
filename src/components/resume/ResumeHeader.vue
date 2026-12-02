@@ -1,6 +1,6 @@
 <script setup>
 import { useCvStore } from '@/stores/cv_v2.js'
-import { get } from 'lodash'
+import { get, isNil } from 'lodash'
 import { computed } from 'vue'
 
 const cvStore = useCvStore()
@@ -9,7 +9,9 @@ const headerDetails = computed(() => {
     return [
         get(cvStore.cv, 'experiences.0.company'),
         get(cvStore.cv, 'resume.residence'),
-    ].filter(Boolean)
+    ]
+        .filter(item => !isNil(item))
+        .filter(item => item !== "")
 })
 </script>
 

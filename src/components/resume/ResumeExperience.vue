@@ -19,6 +19,7 @@ const fallbackTxt2 = computed(() => {
     return languageStore.isRu ? 'профиле LinkedIn' : 'LinkedIn profile'
 })
 
+const linkedIn = 'https://www.linkedin.com/in/tmyngbay-230397/'
 </script>
 
 <template>
@@ -48,7 +49,7 @@ const fallbackTxt2 = computed(() => {
         />
 
         <div class="resume__fallback">
-            {{ fallbackTxt1 }} <a href="https://www.linkedin.com/in/tmyngbay-230397/" target="_blank">{{ fallbackTxt2 }}</a>
+            {{ fallbackTxt1 }} <a :href="linkedIn" target="_blank">{{ fallbackTxt2 }}</a>
         </div>
     </section>
 </template>

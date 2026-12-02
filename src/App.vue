@@ -2,11 +2,12 @@
     <Loader v-if="cvStore.loading" />
 
 	<div v-else class="w3-content">
-        <Switcher />
+        <div class="toolbar">
+            <DownloadButton />
+            <Switcher />
+        </div>
 
         <Resume />
-
-        <DownloadButton />
     </div>
 </template>
 
@@ -20,3 +21,20 @@ import Resume from '@/components/resume/Resume.vue'
 import Loader from '@/components/ui/Loader.vue'
 import DownloadButton from '@/components/DownloadButton.vue'
 </script>
+
+<style scoped lang="scss">
+@use "sass:map";
+@use "@/assets/base";
+
+.toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin: 16px 0;
+
+    @media screen and (max-width: map.get(base.$breakpoints, mobile)) {
+        justify-content: flex-end;
+    }
+}
+</style>

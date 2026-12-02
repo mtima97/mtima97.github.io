@@ -1,6 +1,7 @@
 <script setup>
 import { useLanguageStore } from '@/stores/language_v2.js'
 import { useCvStore } from '@/stores/cv_v2.js'
+import ResumeSectionHeading from '@/components/resume/ResumeSectionHeading.vue'
 import { computed } from 'vue'
 import { get } from 'lodash'
 
@@ -8,37 +9,37 @@ const languageStore = useLanguageStore()
 const cvStore = useCvStore()
 
 const skills = computed(() => {
-    return get(cvStore.cv, 'profile.key_skills', [])
-        .toSorted((a, b) => a.order - b.order)
+    return get(cvStore.cv, 'skills', [])
+        .toSorted((a, b) => a.sort_order - b.sort_order)
 })
 </script>
 
 <template>
-    <section class="w3-container w3-margin-bottom">
-        <h3 class="w3-medium w3-border-bottom w3-padding-small">
-            {{ languageStore.isRu ? 'Навыки' : 'Skills' }}
-        </h3>
+    <section class="w3-container resume__section">
+        <div class="resume__section-lead">
+            <ResumeSectionHeading :title="languageStore.isRu ? 'Навыки' : 'Skills'" />
 
-        <div class="w3-container container">
-            <span v-for="(s, i) in skills" :key="i" class="w3-small w3-padding w3-border w3-round">
-                {{ s.name }}
-            </span>
+            <div class="resume__skills-list">
+                <span v-for="(s, i) in skills" :key="i" class="resume__skill-tag">
+                    {{ s.name }}
+                </span>
+            </div>
         </div>
     </section>
 </template>
 
 <style scoped lang="scss">
-@use "sass:map";
-@use "@/assets/base";
-
-.container {
+.resume__skills-list {
     display: flex;
-    gap: 8px;
+    gap: 6px;
     flex-wrap: wrap;
-    padding-left: 0;
+}
 
-    @media screen and (max-width: map.get(base.$breakpoints, mobile)) {
-        flex-direction: column;
-    }
+.resume__skill-tag {
+    padding: 4px 8px;
+    border: 1px solid var(--resume-border);
+    border-radius: 3px;
+    background-color: var(--resume-surface);
+    font-size: 12px;
 }
 </style>

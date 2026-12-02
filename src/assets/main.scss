@@ -3,6 +3,14 @@
 @use "css/w3.css";
 @use "vue3-toastify/dist/index.css";
 
+.toolbar__button {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	height: 36px;
+	padding: 0 16px;
+}
+
 @media screen and (max-width: map.get(base.$breakpoints, mobile)) {
 	h1.w3-xxlarge {
 		font-size: 24px;

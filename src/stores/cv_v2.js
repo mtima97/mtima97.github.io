@@ -2,7 +2,7 @@ import { defineStore } from 'pinia'
 import conf from '@/config/api.js'
 import cache from '@/utils/cache'
 import { formatSalary } from '@/utils/numbers.js'
-import { get } from 'lodash'
+import { get, cloneDeep } from 'lodash'
 
 export const useCvStore = defineStore('mycv', {
     state: () => ({
@@ -11,18 +11,20 @@ export const useCvStore = defineStore('mycv', {
     }),
     getters: {
         position(state) {
-            return get(state.cv, 'experience.0.position', '')
+            return get(state.cv, 'experiences.0.position', '')
         },
         email(state) {
-            return get(state.cv, 'profile.email')
+            return get(state.cv, 'resume.email')
         },
         phone(state) {
-            return get(state.cv, 'profile.phone')
+            return get(state.cv, 'resume.phone')
         },
         finance(state) {
+            const salary = get(state.cv, 'resume.salary')
+
             return {
-                salary: formatSalary(get(state.cv, 'profile.salary', 0)),
-                salary_sfx: get(state.cv, 'profile.salary_sfx'),
+                salary: salary == null ? '' : formatSalary(salary),
+                salary_sfx: get(state.cv, 'resume.salary_suffix'),
             }
         }
     },
@@ -33,11 +35,11 @@ export const useCvStore = defineStore('mycv', {
             } else {
                 this.loading = true
 
-                fetch(`${conf.base_url}/api/v2/cv?lang=${language}`)
-                    .then(res => res.json())
-                    .then(res => this.cv = res?.data)
-                    .then(res => cache.set(`cv:${language}`, res))
-                    .finally(() => this.loading = false)
+                fetch(`${conf.base_url}/api/v1/profile?language=${language}`)
+                    .then((res) => res.json())
+                    .then((res) => this.cv = cloneDeep(res))
+                    .then((res) => cache.set(`cv:${language}`, res))
+                    .finally(() => (this.loading = false))
             }
         }
     }

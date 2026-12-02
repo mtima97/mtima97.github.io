@@ -33,11 +33,15 @@ const metrics = ['click_ru', 'click_en']
 </script>
 
 <template>
-    <div class="w3-right w3-margin-top w3-margin-bottom">
-        <button class="w3-button w3-small" :class="languageStore.isRu ? 'w3-black' : 'w3-light-grey'" @click="updateLanguage" v-track="metrics[0]">RU</button>
+    <div>
+        <button class="w3-button w3-small toolbar__button toolbar__button--language" :class="languageStore.isRu ? 'w3-black' : 'w3-light-grey'" @click="updateLanguage" v-track="metrics[0]">RU</button>
 
-        <button class="w3-button w3-small" :class="languageStore.isRu ? 'w3-light-grey' : 'w3-black'" @click="updateLanguage" v-track="metrics[1]">EN</button>
+        <button class="w3-button w3-small toolbar__button toolbar__button--language" :class="languageStore.isRu ? 'w3-light-grey' : 'w3-black'" @click="updateLanguage" v-track="metrics[1]">EN</button>
     </div>
 </template>
 
-<style scoped lang="scss"></style>
+<style scoped lang="scss">
+.toolbar__button--language {
+    width: 52px;
+}
+</style>

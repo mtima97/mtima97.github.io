@@ -12,8 +12,8 @@ const metrics = 'download'
 </script>
 
 <template>
-    <div class="w3-center w3-margin-top w3-margin-bottom w3-hide-small">
-        <button class="w3-button w3-black" @click="download" v-track="metrics">
+    <div class="w3-hide-small">
+        <button class="w3-button w3-black toolbar__button" @click="download" v-track="metrics">
             {{ languageStore.isRu ? 'Скачать PDF' : 'Download PDF' }}
         </button>
     </div>

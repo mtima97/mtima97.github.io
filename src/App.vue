@@ -23,16 +23,17 @@ import DownloadButton from '@/components/DownloadButton.vue'
 </script>
 
 <style scoped lang="scss">
+@use "sass:map";
+@use "@/assets/base";
+
 .top-controls {
     display: flex;
     justify-content: space-between;
     align-items: center;
     gap: 8px;
     margin: 16px 0;
-}
 
-@media screen and (max-width: 600px) {
-    .top-controls {
+    @media screen and (max-width: map.get(base.$breakpoints, mobile)) {
         justify-content: flex-end;
     }
 }

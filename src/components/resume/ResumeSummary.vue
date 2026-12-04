@@ -27,4 +27,12 @@ const title = computed(() => {
     </section>
 </template>
 
-<style scoped lang="scss"></style>
+<style scoped lang="scss">
+.resume__summary-text {
+    margin: 0 0 8px;
+}
+
+.resume__salary {
+    margin: 0;
+}
+</style>

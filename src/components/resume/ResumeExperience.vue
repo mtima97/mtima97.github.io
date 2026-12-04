@@ -54,4 +54,10 @@ const linkedIn = 'https://www.linkedin.com/in/tmyngbay-230397/'
     </section>
 </template>
 
-<style scoped lang="scss"></style>
+<style scoped lang="scss">
+.resume__fallback {
+    padding: 4px 0;
+    color: var(--resume-muted);
+    font-size: 12px;
+}
+</style>

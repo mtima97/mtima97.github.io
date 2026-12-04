@@ -1,17 +1,17 @@
 <script setup>
 import { useCvStore } from '@/stores/cv_v2.js'
-import { get, isNil } from 'lodash'
+import { get, isEmpty } from 'lodash'
 import { computed } from 'vue'
 
 const cvStore = useCvStore()
 
 const headerDetails = computed(() => {
-    return [
-        get(cvStore.cv, 'experiences.0.company'),
-        get(cvStore.cv, 'resume.residence'),
+    const details = [
+        get(cvStore.cv, 'experiences.0.company', ''),
+        get(cvStore.cv, 'resume.residence', ''),
     ]
-        .filter(item => !isNil(item))
-        .filter(item => item !== "")
+
+    return details.filter(v => !isEmpty(v))
 })
 </script>
 
@@ -30,6 +30,11 @@ const headerDetails = computed(() => {
 </template>
 
 <style scoped lang="scss">
+.resume__header {
+    break-inside: avoid;
+    page-break-inside: avoid;
+}
+
 .resume__name {
     margin: 0 0 6px;
     font-size: 34px !important;

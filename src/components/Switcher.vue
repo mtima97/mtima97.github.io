@@ -29,14 +29,13 @@ function updateLanguage(event) {
     }
 }
 
-const metrics = ['click_ru', 'click_en']
 </script>
 
 <template>
     <div>
-        <button class="w3-button w3-small toolbar__button toolbar__button--language" :class="languageStore.isRu ? 'w3-black' : 'w3-light-grey'" @click="updateLanguage" v-track="metrics[0]">RU</button>
+        <button class="w3-button w3-small toolbar__button toolbar__button--language" :class="languageStore.isRu ? 'w3-black' : 'w3-light-grey'" @click="updateLanguage">RU</button>
 
-        <button class="w3-button w3-small toolbar__button toolbar__button--language" :class="languageStore.isRu ? 'w3-light-grey' : 'w3-black'" @click="updateLanguage" v-track="metrics[1]">EN</button>
+        <button class="w3-button w3-small toolbar__button toolbar__button--language" :class="languageStore.isRu ? 'w3-light-grey' : 'w3-black'" @click="updateLanguage">EN</button>
     </div>
 </template>
 

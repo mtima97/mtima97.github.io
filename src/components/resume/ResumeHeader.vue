@@ -31,35 +31,46 @@ const headerDetails = computed(() => {
 
 <style scoped lang="scss">
 .resume__header {
+	margin-bottom: 0 !important;
+	padding: 24px 28px 17px !important;
+	border-bottom: 2px solid #28675d !important;
+	background: #fff;
+	color: #202b2e;
     break-inside: avoid;
     page-break-inside: avoid;
 }
 
 .resume__name {
-    margin: 0 0 6px;
-    font-size: 34px !important;
-    font-weight: 600;
+	margin: 0 0 5px;
+	color: #1f3032;
+	font-size: 30px !important;
+	font-weight: 700;
+	letter-spacing: -0.025em;
     line-height: 1.15;
 }
 
 .resume__role {
     margin: 0 0 4px;
-    color: var(--resume-accent);
-    font-size: 18px;
+	color: #28675d;
+	font-size: 16px;
     font-weight: 600;
     line-height: 1.35;
 }
 
 .resume__header-meta {
     margin: 0;
-    color: #666;
-    font-size: 13px;
+	color: #5e6a6c;
+	font-size: 12px;
     line-height: 1.4;
 }
 
 @media screen and (max-width: 600px) {
+	.resume__header {
+		padding: 20px 20px 14px !important;
+	}
+
     .resume__name {
-        font-size: 26px !important;
+		font-size: 26px !important;
     }
 }
 </style>

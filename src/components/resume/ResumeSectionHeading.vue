@@ -19,13 +19,15 @@ defineProps({
 
 <style scoped lang="scss">
 .resume__section-title {
-    padding: 4px 0 6px;
-    margin: 0 0 10px;
-    border-bottom: 1px solid var(--resume-accent);
+	padding: 0 0 5px;
+	margin: 0 0 9px;
+	border-bottom: 1px solid var(--resume-border);
     color: var(--resume-accent);
-    font-size: 17px;
-    font-weight: 600;
+	font-size: 14px;
+	font-weight: 700;
+	letter-spacing: 0.04em;
     line-height: 1.3;
+	text-transform: uppercase;
     break-after: avoid;
     page-break-after: avoid;
 }

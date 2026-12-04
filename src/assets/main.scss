@@ -3,87 +3,249 @@
 @use "css/w3.css";
 @use "vue3-toastify/dist/index.css";
 
-.toolbar__button {
-	display: inline-flex;
-	align-items: center;
-	justify-content: center;
-	height: 36px;
-	padding: 0 16px;
+:root {
+	font-family: "Roboto", Arial, sans-serif;
+	color: #202b2e;
+	background: #f2f4f2;
+	font-synthesis: none;
+	text-rendering: optimizeLegibility;
+	-webkit-font-smoothing: antialiased;
+	-moz-osx-font-smoothing: grayscale;
 }
 
+body {
+	min-width: 320px;
+	min-height: 100vh;
+	margin: 0;
+	background: #f2f4f2;
+}
+
+.w3-content {
+	max-width: 860px;
+	padding: 16px 24px 40px;
+}
+
+.toolbar {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	gap: 8px;
+	margin: 4px 0 14px;
+}
+
+.toolbar__button.w3-button {
+	min-height: 38px;
+	border: 1px solid #d6dfdc;
+	border-radius: 4px;
+	font-family: inherit;
+	font-size: 13px;
+	font-weight: 600;
+	transition: background-color 150ms ease;
+}
+
+.toolbar__button.w3-black,
+.toolbar__button.w3-black:hover {
+	border-color: #244d4b;
+	background-color: #244d4b !important;
+	color: #fff !important;
+}
+
+.toolbar__button.w3-light-grey,
+.toolbar__button.w3-light-grey:hover {
+	background-color: #fff !important;
+	color: #355250 !important;
+}
 
 .resume {
-	--resume-accent: #245269;
-	--resume-muted: #666;
-	--resume-border: #d3dce1;
-	--resume-surface: #f7f9fa;
+	--resume-accent: #28675d;
+	--resume-muted: #5e6a6c;
+	--resume-border: #dbe2df;
+	--resume-surface: #f5f7f6;
+	max-width: 800px;
+	margin: 0 auto;
+	border: 1px solid #dfe5e2;
+	background: #fff;
+	color: #202b2e;
+	font-size: 14px;
 
 	a {
-		color: var(--resume-accent);
+		color: #1b665b;
+		text-decoration: underline;
+		text-decoration-thickness: 1px;
+		text-underline-offset: 2px;
 	}
 
 	&__section {
-		margin-bottom: 20px;
+		margin: 0;
+		padding-top: 13px;
+		padding-bottom: 13px;
+		border-bottom: 1px solid #e7ece9;
 	}
 
-	&__section-lead {
+	&__section:last-child {
+		border-bottom: 0;
+	}
+
+	&__section-lead,
+	&__entry {
 		break-inside: avoid;
 		page-break-inside: avoid;
 	}
 
 	&__entry {
-		margin-bottom: 16px;
-		break-inside: avoid;
-		page-break-inside: avoid;
+		margin-bottom: 12px;
+	}
+
+	&__entry:last-child {
+		margin-bottom: 0;
 	}
 
 	&__entry > p {
-		margin: 0 0 8px;
+		margin: 0 0 5px;
 	}
 
 	&__entry-title {
-		font-size: 15px;
-		line-height: 1.35;
+		font-size: 14px;
+		line-height: 1.4;
 	}
 
 	&__entry-meta {
 		color: var(--resume-muted);
-		font-size: 12px;
-		line-height: 1.4;
+		font-size: 13px;
+		line-height: 1.5;
 	}
 
 	&__list {
-		list-style-type: disc;
-		margin: 0;
-		padding-left: 20px;
+		list-style: disc;
+		margin: 6px 0 0;
+		padding-left: 18px;
 	}
 
 	&__list li {
 		padding: 3px 0 3px 2px;
 		font-size: 14px;
-		line-height: 1.45;
+		line-height: 1.5;
 	}
 }
 
+.resume .resume__summary-text.w3-small {
+	font-size: 14px !important;
+	line-height: 1.5;
+}
+
+.resume .resume__salary.w3-small {
+	font-size: 13px !important;
+}
+
+.resume__contacts.w3-small {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 5px 18px;
+	font-size: 13px !important;
+}
+
+.resume__contact {
+	margin: 0;
+	font-size: 13px;
+}
+
+.resume__contact-label {
+	margin-right: 3px;
+	color: var(--resume-muted);
+}
+
+.resume__skills-list {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 5px;
+}
+
+.resume__skill-tag {
+	padding: 4px 8px;
+	border: 1px solid #d8e2de;
+	border-radius: 3px;
+	background: #f7f9f8;
+	color: #344e4a;
+	font-size: 12px;
+}
+
+.resume__languages {
+	max-width: 420px;
+}
+
+.resume__language {
+	padding: 6px 8px;
+	border-bottom-color: #e7ece9;
+}
+
+.resume__language-name {
+	font-size: 13px;
+}
+
+.resume__language-level {
+	color: var(--resume-muted);
+	font-size: 12px;
+}
+
+.w3-spin.loader__circle {
+	border-color: #28675d transparent #28675d transparent;
+}
+
 @media screen and (max-width: map.get(base.$breakpoints, mobile)) {
-	h1.w3-xxlarge {
-		font-size: 24px;
+	.w3-content {
+		padding: 10px 12px 24px;
 	}
 
-	.w3-container {
-		padding-left: 8px;
-		padding-right: 8px;
+	.toolbar {
+		justify-content: flex-end;
 	}
 
-	button {
-		&.w3-black:hover {
-			background-color: #000 !important;
-			color: #fff !important;
+	.resume {
+		&__section {
+			padding-top: 11px;
+			padding-bottom: 11px;
 		}
 
-		&.w3-light-grey:hover {
-			background-color: #f1f1f1 !important;
-			color: #000 !important;
+		&__list li {
+			font-size: 13px;
 		}
+	}
+}
+
+@media print {
+	:root,
+	body {
+		background: #fff;
+	}
+
+	.w3-content {
+		max-width: none;
+		padding: 0;
+	}
+
+	.toolbar {
+		display: none;
+	}
+
+	.resume {
+		max-width: none;
+		margin: 0;
+		border: 0;
+		background: #fff;
+		color: #111;
+	}
+
+	.resume__section {
+		padding-top: 10px;
+		padding-bottom: 10px;
+		border-color: #d9dfdc;
+	}
+
+	.resume__skill-tag {
+		background: #fff;
+	}
+
+	.resume a {
+		color: #174c45;
 	}
 }

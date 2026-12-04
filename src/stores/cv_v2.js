@@ -2,6 +2,7 @@ import { defineStore } from 'pinia'
 import conf from '@/config/api.js'
 import cache from '@/utils/cache'
 import { formatSalary } from '@/utils/numbers.js'
+import { parseStringArray } from '@/utils/parseStringArray.js'
 import { get, cloneDeep } from 'lodash'
 
 export const useCvStore = defineStore('mycv', {
@@ -31,16 +32,23 @@ export const useCvStore = defineStore('mycv', {
     actions: {
         load(language) {
             if (cache.exists(`cv:${language}`)) {
-                this.cv = cache.get(`cv:${language}`)
+                this.setCV(cache.get(`cv:${language}`))
             } else {
                 this.loading = true
 
                 fetch(`${conf.base_url}/api/v1/profile?language=${language}`)
                     .then((res) => res.json())
-                    .then((res) => this.cv = cloneDeep(res))
-                    .then((res) => cache.set(`cv:${language}`, res))
+                    .then((res) => this.setCV(cloneDeep(res)))
+                    .then((res) => cache.set(`cv:${language}`, this.cv))
                     .finally(() => (this.loading = false))
             }
+        },
+        setCV(cv) {
+            cv?.experiences?.forEach((e) => (e.achievement = parseStringArray(e.achievement)))
+            cv?.education?.forEach((e) => (e.achievement = parseStringArray(e.achievement)))
+            cv?.projects?.forEach((p) => (p.points = parseStringArray(p.points)))
+
+            this.cv = cv
         }
     }
 })

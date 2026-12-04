@@ -2,7 +2,6 @@
 import { useLanguageStore } from '@/stores/language_v2.js'
 import { useCvStore } from '@/stores/cv_v2.js'
 import ResumeSectionHeading from '@/components/resume/ResumeSectionHeading.vue'
-import { parseStringArray } from '@/utils/parseStringArray.js'
 
 const languageStore = useLanguageStore()
 const cvStore = useCvStore()
@@ -22,7 +21,7 @@ const cvStore = useCvStore()
             </p>
 
             <ul class="resume__list">
-                <li v-for="(pt, j) in parseStringArray(p.points)" :key="j">{{ pt }}</li>
+                <li v-for="(pt, j) in p.points" :key="j">{{ pt }}</li>
             </ul>
         </div>
 

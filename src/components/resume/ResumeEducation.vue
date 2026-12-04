@@ -2,7 +2,6 @@
 import { useCvStore } from '@/stores/cv_v2.js'
 import { useLanguageStore } from '@/stores/language_v2.js'
 import ResumeSectionHeading from '@/components/resume/ResumeSectionHeading.vue'
-import { parseStringArray } from '@/utils/parseStringArray.js'
 import { normalizeDateString } from '@/utils/numbers.js'
 
 const languageStore = useLanguageStore()
@@ -27,7 +26,7 @@ const cvStore = useCvStore()
             </p>
 
             <ul class="resume__list">
-                <li v-for="(a, j) in parseStringArray(e.achievement)" :key="j">{{ a }}</li>
+                <li v-for="(a, j) in e.achievement" :key="j">{{ a }}</li>
             </ul>
         </div>
 

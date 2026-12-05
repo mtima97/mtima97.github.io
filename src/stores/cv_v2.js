@@ -39,7 +39,7 @@ export const useCvStore = defineStore('mycv', {
                 fetch(`${conf.base_url}/api/v1/profile?language=${language}`)
                     .then((res) => res.json())
                     .then((res) => this.setCV(cloneDeep(res)))
-                    .then((res) => cache.set(`cv:${language}`, this.cv))
+                    .then(() => cache.set(`cv:${language}`, this.cv))
                     .finally(() => (this.loading = false))
             }
         },

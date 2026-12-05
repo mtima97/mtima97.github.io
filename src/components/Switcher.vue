@@ -43,4 +43,14 @@ function updateLanguage(event) {
 .toolbar__button--language {
     width: 52px;
 }
+
+.toolbar__button--language:first-child {
+    border-radius: 4px 0 0 4px;
+}
+
+.toolbar__button--language:last-child {
+    margin-left: -4px;
+    border-left: 0;
+    border-radius: 0 4px 4px 0;
+}
 </style>

@@ -40,17 +40,22 @@ const contacts = computed(() => {
 
 <style scoped lang="scss">
 .resume__contacts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px 18px;
     list-style: none;
     padding: 0;
     margin: 0;
+    font-size: 13px !important;
 }
 
 .resume__contact {
-    margin-bottom: 6px;
+    margin: 0;
+    font-size: 13px;
 }
 
 .resume__contact-label {
     color: var(--resume-muted);
-    margin-right: 4px;
+    margin-right: 3px;
 }
 </style>

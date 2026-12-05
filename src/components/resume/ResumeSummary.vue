@@ -30,9 +30,12 @@ const title = computed(() => {
 <style scoped lang="scss">
 .resume__summary-text {
     margin: 0 0 8px;
+    font-size: 14px !important;
+    line-height: 1.5;
 }
 
 .resume__salary {
     margin: 0;
+    font-size: 13px !important;
 }
 </style>

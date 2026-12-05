@@ -27,14 +27,21 @@ import DownloadButton from '@/components/DownloadButton.vue'
 @use "@/assets/base";
 
 .toolbar {
+    max-width: 800px;
     display: flex;
     justify-content: space-between;
     align-items: center;
     gap: 8px;
-    margin: 16px 0;
+    margin: 16px auto;
 
     @media screen and (max-width: map.get(base.$breakpoints, mobile)) {
         justify-content: flex-end;
+    }
+}
+
+@media print {
+    .toolbar {
+        display: none;
     }
 }
 </style>

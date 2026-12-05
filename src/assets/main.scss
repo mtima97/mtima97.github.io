@@ -25,14 +25,6 @@ body {
 	padding: 16px 24px 40px;
 }
 
-.toolbar {
-	display: flex;
-	justify-content: space-between;
-	align-items: center;
-	gap: 8px;
-	margin: 4px 0 14px;
-}
-
 .toolbar__button.w3-button {
 	min-height: 38px;
 	border: 1px solid #d6dfdc;
@@ -128,76 +120,9 @@ body {
 	}
 }
 
-.resume .resume__summary-text.w3-small {
-	font-size: 14px !important;
-	line-height: 1.5;
-}
-
-.resume .resume__salary.w3-small {
-	font-size: 13px !important;
-}
-
-.resume__contacts.w3-small {
-	display: flex;
-	flex-wrap: wrap;
-	gap: 5px 18px;
-	font-size: 13px !important;
-}
-
-.resume__contact {
-	margin: 0;
-	font-size: 13px;
-}
-
-.resume__contact-label {
-	margin-right: 3px;
-	color: var(--resume-muted);
-}
-
-.resume__skills-list {
-	display: flex;
-	flex-wrap: wrap;
-	gap: 5px;
-}
-
-.resume__skill-tag {
-	padding: 4px 8px;
-	border: 1px solid #d8e2de;
-	border-radius: 3px;
-	background: #f7f9f8;
-	color: #344e4a;
-	font-size: 12px;
-}
-
-.resume__languages {
-	max-width: 420px;
-}
-
-.resume__language {
-	padding: 6px 8px;
-	border-bottom-color: #e7ece9;
-}
-
-.resume__language-name {
-	font-size: 13px;
-}
-
-.resume__language-level {
-	color: var(--resume-muted);
-	font-size: 12px;
-}
-
-.w3-spin.loader__circle {
-	border-color: #28675d transparent #28675d transparent;
-}
-
 @media screen and (max-width: map.get(base.$breakpoints, mobile)) {
 	.w3-content {
 		padding: 10px 12px 24px;
-	}
-
-	.toolbar {
-		justify-content: flex-end;
 	}
 
 	.resume {
@@ -223,10 +148,6 @@ body {
 		padding: 0;
 	}
 
-	.toolbar {
-		display: none;
-	}
-
 	.resume {
 		max-width: none;
 		margin: 0;
@@ -239,10 +160,6 @@ body {
 		padding-top: 10px;
 		padding-bottom: 10px;
 		border-color: #d9dfdc;
-	}
-
-	.resume__skill-tag {
-		background: #fff;
 	}
 
 	.resume a {

@@ -31,15 +31,22 @@ const skills = computed(() => {
 <style scoped lang="scss">
 .resume__skills-list {
     display: flex;
-    gap: 6px;
+    gap: 5px;
     flex-wrap: wrap;
 }
 
 .resume__skill-tag {
     padding: 4px 8px;
-    border: 1px solid var(--resume-border);
+    border: 1px solid #d8e2de;
     border-radius: 3px;
-    background-color: var(--resume-surface);
+    background: #fff;
+    color: #344e4a;
     font-size: 12px;
+}
+
+@media print {
+    .resume__skill-tag {
+        background: #fff;
+    }
 }
 </style>

@@ -25,7 +25,7 @@ const languageStore = useLanguageStore()
 <style scoped lang="scss">
 .resume__languages {
     width: 100%;
-    max-width: 360px;
+    max-width: 420px;
     list-style: none;
     margin: 0;
     padding: 0;
@@ -45,7 +45,7 @@ const languageStore = useLanguageStore()
 }
 
 .resume__language-name {
-    font-size: 15px;
+    font-size: 13px;
     font-weight: 600;
 }
 

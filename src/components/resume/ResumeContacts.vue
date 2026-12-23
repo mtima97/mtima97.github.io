@@ -11,14 +11,14 @@ const contacts = computed(() => {
     return [
         {
             label: languageStore.isRu ? 'Почта' : 'Email',
-            link:  `mailto:${cvStore.email}`,
-            text:  cvStore.email,
+            link: `mailto:${cvStore.email}`,
+            text: cvStore.email
         },
         {
             label: languageStore.isRu ? 'Телефон' : 'Phone',
-            link:  `tel:${cvStore.phone}`,
-            text:  cvStore.phone,
-        },
+            link: `tel:${cvStore.phone}`,
+            text: cvStore.phone
+        }
     ]
 })
 </script>

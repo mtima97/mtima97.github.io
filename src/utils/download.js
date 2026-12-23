@@ -22,7 +22,11 @@ export function downloadAsPdf(id, filename) {
         }
     }
 
-    const msg = 'Download\'s started!'
+    const msg = "Download's started!"
 
-    html2pdf().set(options).from(el).save().then(() => toast.success(msg))
+    html2pdf()
+        .set(options)
+        .from(el)
+        .save()
+        .then(() => toast.success(msg))
 }

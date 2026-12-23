@@ -7,7 +7,6 @@ const languageStore = useLanguageStore()
 function download() {
     downloadAsPdf('resume', 'timur_myngbay.pdf')
 }
-
 </script>
 
 <template>

@@ -1,6 +1,6 @@
 export const LANGUAGES = Object.freeze({
     EN: 'en',
-    RU: 'ru',
+    RU: 'ru'
 })
 
 export function getInitialLanguage() {

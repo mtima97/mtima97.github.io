@@ -16,7 +16,10 @@ const title = computed(() => (languageStore.isRu ? 'Проекты' : 'Projects'
             <ResumeSectionHeading v-if="i === 0" id="projects" :title="title" />
 
             <p class="resume__entry-title">
-                <a :href="p.link" target="_blank"><strong>{{ p.name }}</strong></a>
+                <!-- prettier-ignore -->
+                <a :href="p.link" target="_blank">
+                    <strong>{{ p.name }}</strong>
+                </a>
             </p>
 
             <ul class="resume__list">

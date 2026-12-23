@@ -9,7 +9,7 @@ import { toast } from 'vue3-toastify'
 export const useCvStore = defineStore('mycv', {
     state: () => ({
         cv: null,
-        loading: false,
+        loading: false
     }),
     getters: {
         position(state) {
@@ -26,7 +26,7 @@ export const useCvStore = defineStore('mycv', {
 
             return {
                 salary: salary == null ? '' : formatSalary(salary),
-                salary_sfx: get(state.cv, 'resume.salary_suffix'),
+                salary_sfx: get(state.cv, 'resume.salary_suffix')
             }
         }
     },
@@ -38,18 +38,18 @@ export const useCvStore = defineStore('mycv', {
                 this.loading = true
 
                 fetch(`${conf.base_url}/api/v1/profile?language=${language}`)
-                    .then(res => {
+                    .then((res) => {
                         if (!res.ok) {
                             throw new Error(`HTTP error: ${res.status}`)
                         }
 
                         return res.json()
                     })
-                    .then(data => {
+                    .then((data) => {
                         this.setCV(data)
                         cache.set(`cv:${language}`, this.cv)
                     })
-                    .catch(e => toast.error(e.message, { position: 'bottom-right' }))
+                    .catch((e) => toast.error(e.message, { position: 'bottom-right' }))
                     .finally(() => (this.loading = false))
             }
         },

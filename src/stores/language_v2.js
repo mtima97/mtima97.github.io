@@ -7,7 +7,7 @@ export const useLanguageStore = defineStore('language', {
         language: null
     }),
     getters: {
-        isRu: state => state.language === LANGUAGES.RU
+        isRu: (state) => state.language === LANGUAGES.RU
     },
     actions: {
         setDefault() {

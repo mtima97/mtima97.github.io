@@ -2,12 +2,12 @@
 defineProps({
     title: {
         type: String,
-        required: true,
+        required: true
     },
     id: {
         type: String,
-        default: undefined,
-    },
+        default: undefined
+    }
 })
 </script>
 
@@ -17,15 +17,15 @@ defineProps({
 
 <style scoped lang="scss">
 .resume__section-title {
-	padding: 0 0 5px;
-	margin: 0 0 9px;
-	border-bottom: 1px solid var(--resume-border);
+    padding: 0 0 5px;
+    margin: 0 0 9px;
+    border-bottom: 1px solid var(--resume-border);
     color: var(--resume-accent);
-	font-size: 14px;
-	font-weight: 700;
-	letter-spacing: 0.04em;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
     line-height: 1.3;
-	text-transform: uppercase;
+    text-transform: uppercase;
     break-after: avoid;
     page-break-after: avoid;
 }

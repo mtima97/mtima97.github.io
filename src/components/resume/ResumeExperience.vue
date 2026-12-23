@@ -28,18 +28,15 @@ const linkedIn = 'https://www.linkedin.com/in/tmyngbay-230397/'
 <template>
     <section class="w3-container resume__section">
         <div class="resume__entry" v-for="(e, i) in cvStore.cv?.experiences ?? []" :key="i">
-            <ResumeSectionHeading
-                v-if="i === 0"
-                :title="languageStore.isRu ? 'Опыт работы' : 'Experience'"
-            />
+            <ResumeSectionHeading v-if="i === 0" :title="languageStore.isRu ? 'Опыт работы' : 'Experience'" />
 
             <p class="resume__entry-title">
                 <strong>{{ e.position }}</strong> &middot; <span>{{ e.company }}</span>
             </p>
 
             <p class="resume__entry-meta">
-                {{ normalizeDateString(e.start_date) }} &mdash;
-                {{ normalizeDateString(e.end_date) ?? nowLabel }} &middot; {{ e.location }}
+                {{ normalizeDateString(e.start_date) }} &mdash; {{ normalizeDateString(e.end_date) ?? nowLabel }} &middot;
+                {{ e.location }}
             </p>
 
             <ul class="resume__list">

@@ -1,7 +1,7 @@
 <template>
     <Loader v-if="cvStore.loading" />
 
-	<div v-else class="w3-content">
+    <div v-else class="w3-content">
         <div class="toolbar">
             <DownloadButton v-if="cvStore.cv" />
             <Switcher class="toolbar__switcher" />

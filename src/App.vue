@@ -13,13 +13,17 @@
 
 <script setup>
 import { useCvStore } from '@/stores/cv_v2.js'
-
-const cvStore = useCvStore()
-
-import Switcher from '@/components/Switcher.vue'
+import { useLanguageStore } from '@/stores/language_v2.js'
+import { onBeforeMount } from 'vue'
 import Resume from '@/components/resume/Resume.vue'
+import Switcher from '@/components/Switcher.vue'
 import Loader from '@/components/ui/Loader.vue'
 import DownloadButton from '@/components/DownloadButton.vue'
+
+const cvStore = useCvStore()
+const languageStore = useLanguageStore()
+
+onBeforeMount(() => languageStore.setDefault())
 </script>
 
 <style scoped lang="scss">

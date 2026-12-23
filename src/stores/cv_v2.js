@@ -3,7 +3,8 @@ import conf from '@/config/api.js'
 import cache from '@/utils/cache'
 import { formatSalary } from '@/utils/numbers.js'
 import { parseStringArray } from '@/utils/parseStringArray.js'
-import { get, cloneDeep } from 'lodash'
+import { get } from 'lodash'
+import { toast } from 'vue3-toastify'
 
 export const useCvStore = defineStore('mycv', {
     state: () => ({
@@ -37,9 +38,18 @@ export const useCvStore = defineStore('mycv', {
                 this.loading = true
 
                 fetch(`${conf.base_url}/api/v1/profile?language=${language}`)
-                    .then((res) => res.json())
-                    .then((res) => this.setCV(cloneDeep(res)))
-                    .then(() => cache.set(`cv:${language}`, this.cv))
+                    .then(res => {
+                        if (!res.ok) {
+                            throw new Error(`HTTP error: ${res.status}`)
+                        }
+
+                        return res.json()
+                    })
+                    .then(data => {
+                        this.setCV(data)
+                        cache.set(`cv:${language}`, this.cv)
+                    })
+                    .catch(e => toast.error(e.message))
                     .finally(() => (this.loading = false))
             }
         },

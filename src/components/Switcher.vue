@@ -1,14 +1,9 @@
 <script setup>
 import { useLanguageStore } from '@/stores/language_v2.js'
-import { onBeforeMount } from 'vue'
 import { LANGUAGES } from '@/utils/languages.js'
 import { toast } from 'vue3-toastify'
 
 const languageStore = useLanguageStore()
-
-onBeforeMount(() => {
-    languageStore.setDefault()
-})
 
 function updateLanguage(event) {
     let language = event.target.textContent

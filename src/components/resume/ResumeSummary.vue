@@ -2,7 +2,6 @@
 import { useCvStore } from '@/stores/cv_v2.js'
 import { useLanguageStore } from '@/stores/language_v2.js'
 import ResumeSectionHeading from '@/components/resume/ResumeSectionHeading.vue'
-import { get } from 'lodash'
 import { computed } from 'vue'
 
 const cvStore = useCvStore()
@@ -18,7 +17,7 @@ const title = computed(() => {
         <div class="resume__section-lead">
             <ResumeSectionHeading :title="languageStore.isRu ? 'Обо мне' : 'About Me'" />
 
-            <p class="w3-small resume__summary-text">{{ get(cvStore.cv, 'resume.summary') }}</p>
+            <p class="w3-small resume__summary-text">{{ cvStore.cv?.resume?.summary }}</p>
         </div>
 
         <p class="w3-small w3-text-grey resume__salary" :title="title">

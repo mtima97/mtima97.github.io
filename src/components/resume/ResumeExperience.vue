@@ -9,13 +9,17 @@ const languageStore = useLanguageStore()
 const cvStore = useCvStore()
 
 const fallbackTxt1 = computed(() => {
-    return languageStore.isRu ?
-        'Полный список прошлых мест работы доступен в моём' :
-        'The full list of my previous work experience is available in my'
+    return languageStore.isRu
+        ? 'Полный список прошлых мест работы доступен в моём'
+        : 'The full list of my previous work experience is available in my'
 })
 
 const fallbackTxt2 = computed(() => {
     return languageStore.isRu ? 'профиле LinkedIn' : 'LinkedIn profile'
+})
+
+const nowLabel = computed(() => {
+    return languageStore.isRu ? 'наст.время' : 'now'
 })
 
 const linkedIn = 'https://www.linkedin.com/in/tmyngbay-230397/'
@@ -34,7 +38,8 @@ const linkedIn = 'https://www.linkedin.com/in/tmyngbay-230397/'
             </p>
 
             <p class="resume__entry-meta">
-                {{ normalizeDateString(e.start_date) }} &mdash; {{ normalizeDateString(e.end_date) ?? (languageStore.isRu ? 'наст.время' : 'now') }} &middot; {{ e.location }}
+                {{ normalizeDateString(e.start_date) }} &mdash;
+                {{ normalizeDateString(e.end_date) ?? nowLabel }} &middot; {{ e.location }}
             </p>
 
             <ul class="resume__list">

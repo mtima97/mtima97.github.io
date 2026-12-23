@@ -24,28 +24,29 @@ function updateLanguage(event) {
     }
 }
 
+const baseClasses = 'w3-button w3-small toolbar__button toolbar__button--language'
 </script>
 
 <template>
     <div>
-        <button class="w3-button w3-small toolbar__button toolbar__button--language" :class="languageStore.isRu ? 'w3-black' : 'w3-light-grey'" @click="updateLanguage">RU</button>
+        <button :class="[languageStore.isRu ? 'w3-black' : 'w3-light-grey', baseClasses]" @click="updateLanguage">RU</button>
 
-        <button class="w3-button w3-small toolbar__button toolbar__button--language" :class="languageStore.isRu ? 'w3-light-grey' : 'w3-black'" @click="updateLanguage">EN</button>
+        <button :class="[languageStore.isRu ? 'w3-light-grey' : 'w3-black', baseClasses]" @click="updateLanguage">EN</button>
     </div>
 </template>
 
 <style scoped lang="scss">
 .toolbar__button--language {
     width: 52px;
-}
 
-.toolbar__button--language:first-child {
-    border-radius: 4px 0 0 4px;
-}
+    &:first-child {
+        border-radius: 4px 0 0 4px;
+    }
 
-.toolbar__button--language:last-child {
-    margin-left: -4px;
-    border-left: 0;
-    border-radius: 0 4px 4px 0;
+    &:last-child {
+        margin-left: -4px;
+        border-left: 0;
+        border-radius: 0 4px 4px 0;
+    }
 }
 </style>

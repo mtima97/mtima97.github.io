@@ -49,7 +49,7 @@ export const useCvStore = defineStore('mycv', {
                         this.setCV(data)
                         cache.set(`cv:${language}`, this.cv)
                     })
-                    .catch(e => toast.error(e.message))
+                    .catch(e => toast.error(e.message, { position: 'bottom-right' }))
                     .finally(() => (this.loading = false))
             }
         },

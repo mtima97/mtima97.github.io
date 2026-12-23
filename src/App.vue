@@ -3,11 +3,11 @@
 
 	<div v-else class="w3-content">
         <div class="toolbar">
-            <DownloadButton />
-            <Switcher />
+            <DownloadButton v-if="cvStore.cv" />
+            <Switcher class="toolbar__switcher" />
         </div>
 
-        <Resume />
+        <Resume v-if="cvStore.cv" />
     </div>
 </template>
 
@@ -27,25 +27,19 @@ onBeforeMount(() => languageStore.setDefault())
 </script>
 
 <style scoped lang="scss">
-@use "sass:map";
-@use "@/assets/base";
-
 .toolbar {
     max-width: 800px;
     display: flex;
-    justify-content: space-between;
     align-items: center;
     gap: 8px;
     margin: 16px auto;
 
-    @media screen and (max-width: map.get(base.$breakpoints, mobile)) {
-        justify-content: flex-end;
-    }
-}
-
-@media print {
-    .toolbar {
+    @media print {
         display: none;
+    }
+
+    &__switcher {
+        margin-left: auto;
     }
 }
 </style>

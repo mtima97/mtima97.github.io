@@ -12,9 +12,7 @@ defineProps({
 </script>
 
 <template>
-    <h3 :id="id" class="resume__section-title">
-        {{ title }}
-    </h3>
+    <h3 :id="id" class="resume__section-title">{{ title }}</h3>
 </template>
 
 <style scoped lang="scss">

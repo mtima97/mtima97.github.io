@@ -3,7 +3,6 @@ import { createApp } from 'vue'
 import { toast } from 'vue3-toastify'
 
 import '@/assets/main.scss'
-import { normalizeDateString } from '@/utils/numbers.js'
 
 import App from './App.vue'
 
@@ -14,8 +13,8 @@ app.config.errorHandler = (err, instance, info) => {
     toast.error(err?.message ?? info)
 }
 
-app.directive('date', (el, binding) => {
-    el.textContent = normalizeDateString(binding.value)
-})
-    .use(pinia)
+app.use(pinia)
+    .directive('date', (el) => {
+        el.innerText = el.innerText.replaceAll(/-/g, '.')
+    })
     .mount('#app')

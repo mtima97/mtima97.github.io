@@ -13,7 +13,11 @@ const languageStore = useLanguageStore()
             <ResumeSectionHeading :title="languageStore.isRu ? 'Языки' : 'Languages'" />
 
             <ul class="resume__languages">
-                <li v-for="(l, i) in cvStore.cv?.proficiencies ?? []" :key="i" class="resume__language">
+                <li
+                    v-for="(l, i) in cvStore.cv?.proficiencies ?? []"
+                    :key="i"
+                    class="resume__language"
+                >
                     <span class="resume__language-name">{{ l.name }}</span>
                     <span class="resume__language-level">{{ l.level }}</span>
                 </li>

@@ -19,9 +19,7 @@ const title = computed(() => (languageStore.isRu ? 'Образование' : 'E
                 <strong>{{ e.university }}</strong>
             </p>
 
-            <p class="resume__entry-meta">
-                <span v-date="e.start_date"></span> &mdash; <span v-date="e.end_date"></span>
-            </p>
+            <p class="resume__entry-meta" v-date>{{ e.start_date }} &mdash; {{ e.end_date }}</p>
 
             <ul class="resume__list">
                 <li v-for="(a, j) in e.achievement" :key="j">{{ a }}</li>

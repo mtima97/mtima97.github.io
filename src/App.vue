@@ -14,7 +14,7 @@
 <script setup>
 import { useCvStore } from '@/stores/cv_v2.js'
 import { useLanguageStore } from '@/stores/language_v2.js'
-import { onBeforeMount, watch } from 'vue'
+import { onBeforeMount, onWatcherCleanup, watch } from 'vue'
 import Resume from '@/components/resume/Resume.vue'
 import Switcher from '@/components/Switcher.vue'
 import Loader from '@/components/ui/Loader.vue'
@@ -27,7 +27,11 @@ watch(
     () => languageStore.language,
     (language) => {
         if (language) {
-            cvStore.load(language)
+            const controller = new AbortController()
+
+            cvStore.load(language, controller.signal)
+
+            onWatcherCleanup(() => controller.abort())
         }
     }
 )

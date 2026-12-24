@@ -31,13 +31,15 @@ export const useCvStore = defineStore('mycv', {
         }
     },
     actions: {
-        load(language) {
+        load(language, signal) {
             if (cache.exists(`cv:${language}`)) {
                 this.setCV(cache.get(`cv:${language}`))
+
+                this.loading = false
             } else {
                 this.loading = true
 
-                fetch(`${conf.base_url}/api/v1/profile?language=${language}`)
+                fetch(`${conf.base_url}/api/v1/profile?language=${language}`, { signal })
                     .then((res) => {
                         if (!res.ok) {
                             throw new Error(`HTTP error: ${res.status}`)
@@ -49,8 +51,16 @@ export const useCvStore = defineStore('mycv', {
                         this.setCV(data)
                         cache.set(`cv:${language}`, this.cv)
                     })
-                    .catch((e) => toast.error(e.message, { position: 'bottom-right' }))
-                    .finally(() => (this.loading = false))
+                    .catch((e) => {
+                        if (e.name !== 'AbortError') {
+                            toast.error(e.message, { position: 'bottom-right' })
+                        }
+                    })
+                    .finally(() => {
+                        if (!signal?.aborted) {
+                            this.loading = false
+                        }
+                    })
             }
         },
         setCV(cv) {

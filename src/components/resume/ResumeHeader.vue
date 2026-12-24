@@ -23,8 +23,7 @@ const headerDetails = computed(() => {
 
         <p v-if="headerDetails.length" class="resume__header-meta">
             <span v-for="(detail, i) in headerDetails" :key="i">
-                {{ detail }}
-                <span v-if="i < headerDetails.length - 1">&middot;</span>
+                {{ detail }}<span v-if="i < headerDetails.length - 1">&nbsp;&middot;&nbsp;</span>
             </span>
         </p>
     </header>

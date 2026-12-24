@@ -2,7 +2,6 @@
 import { useCvStore } from '@/stores/cv_v2.js'
 import { useLanguageStore } from '@/stores/language_v2.js'
 import ResumeSectionHeading from '@/components/resume/ResumeSectionHeading.vue'
-import { normalizeDateString } from '@/utils/numbers.js'
 import { computed } from 'vue'
 
 const languageStore = useLanguageStore()
@@ -21,8 +20,7 @@ const title = computed(() => (languageStore.isRu ? 'Образование' : 'E
             </p>
 
             <p class="resume__entry-meta">
-                {{ normalizeDateString(e.start_date) }} &mdash;
-                {{ normalizeDateString(e.end_date) }}
+                <span v-date="e.start_date"></span> &mdash; <span v-date="e.end_date"></span>
             </p>
 
             <ul class="resume__list">

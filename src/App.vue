@@ -14,7 +14,7 @@
 <script setup>
 import { useCvStore } from '@/stores/cv_v2.js'
 import { useLanguageStore } from '@/stores/language_v2.js'
-import { onBeforeMount } from 'vue'
+import { onBeforeMount, watch } from 'vue'
 import Resume from '@/components/resume/Resume.vue'
 import Switcher from '@/components/Switcher.vue'
 import Loader from '@/components/ui/Loader.vue'
@@ -22,6 +22,15 @@ import DownloadButton from '@/components/DownloadButton.vue'
 
 const cvStore = useCvStore()
 const languageStore = useLanguageStore()
+
+watch(
+    () => languageStore.language,
+    (language) => {
+        if (language) {
+            cvStore.load(language)
+        }
+    }
+)
 
 onBeforeMount(() => languageStore.setDefault())
 </script>

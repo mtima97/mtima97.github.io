@@ -25,13 +25,28 @@ function updateLanguage(event) {
 }
 
 const baseClasses = 'w3-button w3-small toolbar__button toolbar__button--language'
+
+const vActive = (el, binding) => {
+    el.classList.toggle('w3-black', binding.value)
+    el.classList.toggle('w3-light-grey', !binding.value)
+}
 </script>
 
 <template>
     <div>
-        <button :class="[languageStore.isRu ? 'w3-black' : 'w3-light-grey', baseClasses]" @click="updateLanguage">RU</button>
+        <button
+            v-active="languageStore.isRu"
+            :class="baseClasses"
+            @click="updateLanguage"
+            v-text="'RU'"
+        ></button>
 
-        <button :class="[languageStore.isRu ? 'w3-light-grey' : 'w3-black', baseClasses]" @click="updateLanguage">EN</button>
+        <button
+            v-active="!languageStore.isRu"
+            :class="baseClasses"
+            @click="updateLanguage"
+            v-text="'EN'"
+        ></button>
     </div>
 </template>
 

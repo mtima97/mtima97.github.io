@@ -6,7 +6,10 @@ import { computed } from 'vue'
 const cvStore = useCvStore()
 
 const headerDetails = computed(() => {
-    const details = [get(cvStore.cv, 'experiences.0.company', ''), get(cvStore.cv, 'resume.residence', '')]
+    const details = [
+        get(cvStore.cv, 'experiences.0.company', ''),
+        get(cvStore.cv, 'resume.residence', '')
+    ]
 
     return details.filter((v) => !isEmpty(v))
 })
